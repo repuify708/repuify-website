@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuify - We Automate Teams, Not Tasks | Enterprise AI Automation</title>
+    <meta name="description" content="Six and seven-figure cost reductions through enterprise-grade AI automation. From lead to close, hire to onboard, request to resolution.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-780BKXNC26"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-780BKXNC26');
+    </script>
+    
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --secondary: #1A1F3A;
+            --accent: #00FF9D;
+            --accent-dim: #00CC7D;
+            --text: #E8E9ED;
+            --text-dim: #9BA0B8;
+            --border: #2A2F4A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: 0;
+            animation: gridSlide 20s linear infinite;
+        }
+        
+        @keyframes gridSlide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 32px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        .cta-button {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 14px 32px;
+            border: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dim);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 255, 157, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: left;
+        }
+        
+        .hero-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--secondary);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 32px;
+            animation: fadeSlideUp 0.8s ease;
+        }
+        
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(42px, 6vw, 78px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeSlideUp 0.8s ease 0.1s backwards;
+        }
+        
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--text-dim);
+            margin-bottom: 48px;
+            max-width: 700px;
+            animation: fadeSlideUp 0.8s ease 0.2s backwards;
+        }
+        
+        .hero-cta {
+            animation: fadeSlideUp 0.8s ease 0.3s backwards;
+        }
+        
+        /* Stats Bar */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 80px 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 24px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .stat:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 64px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        
+        .section-description {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 700px;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .service-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s ease;
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+        
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .service-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Case Studies */
+        .case-studies {
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .case-study {
+            background: var(--primary);
+            border: 1px solid var(--border);
+            padding: 48px;
+            margin-bottom: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        .case-study:hover {
+            border-color: var(--accent);
+        }
+        
+        .case-study-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .case-study h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .case-study-impact {
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--accent);
+            padding: 16px 24px;
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .impact-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        
+        .impact-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .case-study-description {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        /* Enterprise Note */
+        .enterprise-note {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border: 2px solid var(--accent);
+            padding: 64px 48px;
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .enterprise-note h2 {
+            margin-bottom: 24px;
+        }
+        
+        .enterprise-note p {
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 32px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .tech-item {
+            font-size: 14px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .final-cta h2 {
+            margin-bottom: 32px;
+        }
+        
+        .final-cta p {
+            font-size: 20px;
+            color: var(--text-dim);
+            margin-bottom: 48px;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 0;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-study {
+                padding: 32px 24px;
+            }
+            
+            .case-study-header {
+                flex-direction: column;
+            }
+            
+            .enterprise-note {
+                padding: 48px 24px;
+            }
+            
+            .tech-stack {
+                gap: 16px;
+            }
+        }
+        
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Repuify</div>
+            <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button">Book a Meeting</a>
+        </nav>
+        
+        <section class="hero">
+            <div class="hero-label">Enterprise AI Automation</div>
+            <h1>
+                We automate teams,<br>
+                <span>not tasks.</span>
+            </h1>
+            <p class="hero-subtitle">
+                From lead to close, hire to onboard, request to resolution. Enterprise-grade automation systems that deliver six and seven-figure cost reductions.
+            </p>
+            <div class="hero-label" style="margin-top: 24px; margin-bottom: 32px; background: rgba(0, 255, 157, 0.1);">
+                Featured in Thomson Reuters Practical Law for strategic automation impact in legal operations
+            </div>
+            <div class="hero-cta">
+                <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button">See How We Can Help</a>
+            </div>
+        </section>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">$2M+</div>
+                <div class="stat-label">Cost Reductions Delivered</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">>$100K</div>
+                <div class="stat-label">Enterprise Efficiency Gains*</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">E2E</div>
+                <div class="stat-label">End-to-End Automation</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: -60px; padding-bottom: 40px;">
+            <p style="font-size: 12px; color: var(--text-dim); font-style: italic;">*Impact scales with business size and operational complexity</p>
+        </div>
+    </div>
+    
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">What We Automate</div>
+                <h2>Complete Business Functions</h2>
+                <p class="section-description">
+                    Not chatbots. Not point solutions. Full operational systems that replace manual processes with intelligent automation.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Lead Generation</h3>
+                    <p>Automated prospecting, qualification, and outreach systems that fill your pipeline while you focus on closing.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Fulfillment Systems</h3>
+                    <p>End-to-end delivery automation from order intake to completion, with intelligent routing and quality controls.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <h3>Hiring Systems</h3>
+                    <p>Automated candidate sourcing, screening, and onboarding workflows that reduce time-to-hire by 60%+.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Marketing Operations</h3>
+                    <p>Automated campaign execution, performance tracking, and lead nurturing across multiple channels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="case-studies">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Proven Results</div>
+                <h2>Case Studies</h2>
+            </div>
+            
+            <div class="case-study">
+                <div class="case-study-header">
+                    <h3>AI-Powered Legal Intake & Triage Platform</h3>
+                    <div class="case-study-impact">
+                        <div class="impact-number">>$100K</div>
+                        <div class="impact-label">Annual Cost Avoidance</div>
+                    </div>
+                </div>
+                <p class="case-study-description">
+                    Designed and delivered an automated legal intake and AI-powered triage platform that centralised inbound legal requests, classified demand, and routed work intelligently. The system reduced manual inbox triage, improved prioritisation, and gave leadership clear visibility over workload, risk, and demand trends. Result: avoidance of a six-figure annual resourcing cost through improved capacity management and reduction in manual effort.
+                </p>
+            </div>
+            
+            <div class="case-study">
+                <div class="case-study-header">
+                    <h3>Enterprise Spend Management System</h3>
+                    <div class="case-study-impact">
+                        <div class="impact-number">$2M</div>
+                        <div class="impact-label">Spend Reduction (12mo)</div>
+                    </div>
+                </div>
+                <p class="case-study-description">
+                    Designed and delivered an enterprise-grade spend management automation using Microsoft Power Automate and M365. Built end-to-end workflows covering spend intake, approval logic, and monthly accrual & forecast collection via structured email capture, with reporting outputs to Excel and Power BI. The system provided leadership with real-time visibility, governance controls, and audit-ready data, contributing to an estimated $2M reduction in external spend over 12 months through structured automation, improved data forecasting, controls, and decision-making.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="final-cta" id="book">
+        <div class="container">
+            <h2>Ready to automate a team?</h2>
+            <p>Book a 30-minute consultation to identify your highest-ROI automation opportunity.</p>
+            <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button" style="font-size: 16px; padding: 18px 48px;">Book Your Meeting</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Repuify. Enterprise AI Automation.</p>
+        </div>
+    </footer>
+</body>
+</html>
