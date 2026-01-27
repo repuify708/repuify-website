@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repuify - We Automate Teams, Not Tasks | Enterprise AI Automation</title>
-    <meta name="description" content="Six and seven-figure cost reductions through enterprise-grade AI automation. From lead to close, hire to onboard, request to resolution.">
+    <title>Repuify - Enterprise AI Automation | We Automate Teams, Not Tasks</title>
+    <meta name="description" content="Transform your business operations with enterprise-grade AI automation. Eliminate manual processes, reduce costs by six figures, and scale without headcount.">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-780BKXNC26"></script>
@@ -22,13 +22,22 @@
     
     <style>
         :root {
-            --primary: #0A0E27;
-            --secondary: #1A1F3A;
-            --accent: #00FF9D;
-            --accent-dim: #00CC7D;
-            --text: #E8E9ED;
-            --text-dim: #9BA0B8;
-            --border: #2A2F4A;
+            --navy: #0F172A;
+            --navy-light: #1E293B;
+            --navy-lighter: #334155;
+            --accent: #10B981;
+            --accent-hover: #059669;
+            --accent-light: #D1FAE5;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-400: #94A3B8;
+            --gray-600: #475569;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
         }
         
         * {
@@ -38,422 +47,769 @@
         }
         
         body {
-            font-family: 'IBM Plex Mono', monospace;
-            background: var(--primary);
-            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--navy);
             line-height: 1.6;
             overflow-x: hidden;
-        }
-        
-        /* Animated background grid */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(var(--border) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.3;
-            z-index: 0;
-            animation: gridSlide 20s linear infinite;
-        }
-        
-        @keyframes gridSlide {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
+            -webkit-font-smoothing: antialiased;
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 24px;
-            position: relative;
-            z-index: 1;
+            padding: 0 32px;
         }
         
         /* Navigation */
         nav {
-            padding: 32px 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border);
+            padding: 20px 32px;
+            max-width: 1280px;
+            margin: 0 auto;
         }
         
         .logo {
-            font-family: 'Syne', sans-serif;
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: -1px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.5px;
         }
         
-        .cta-button {
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+        
+        .btn-primary {
             background: var(--accent);
-            color: var(--primary);
-            padding: 14px 32px;
+            color: var(--white);
+            padding: 12px 28px;
             border: none;
-            font-family: 'IBM Plex Mono', monospace;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 15px;
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
         }
         
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent-dim);
-            transition: left 0.3s ease;
-            z-index: -1;
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
         
-        .cta-button:hover::before {
-            left: 0;
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            padding: 12px 28px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
         }
         
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 255, 157, 0.3);
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
         }
         
         /* Hero Section */
         .hero {
-            padding: 120px 0 80px;
-            text-align: left;
-        }
-        
-        .hero-label {
-            display: inline-block;
-            padding: 8px 16px;
-            background: var(--secondary);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 32px;
-            animation: fadeSlideUp 0.8s ease;
-        }
-        
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(42px, 6vw, 78px);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            animation: fadeSlideUp 0.8s ease 0.1s backwards;
-        }
-        
-        .hero h1 span {
-            color: var(--accent);
-            display: block;
-        }
-        
-        .hero-subtitle {
-            font-size: clamp(18px, 2.5vw, 24px);
-            color: var(--text-dim);
-            margin-bottom: 48px;
-            max-width: 700px;
-            animation: fadeSlideUp 0.8s ease 0.2s backwards;
-        }
-        
-        .hero-cta {
-            animation: fadeSlideUp 0.8s ease 0.3s backwards;
-        }
-        
-        /* Stats Bar */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            padding: 60px 0;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            margin: 80px 0;
-        }
-        
-        .stat {
-            text-align: center;
-            padding: 24px;
-            background: var(--secondary);
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-        
-        .stat:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-        }
-        
-        .stat-number {
-            font-family: 'Syne', sans-serif;
-            font-size: 48px;
-            font-weight: 800;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-        
-        .stat-label {
-            font-size: 14px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        /* Section Styles */
-        section {
-            padding: 100px 0;
-        }
-        
-        .section-header {
-            margin-bottom: 64px;
-        }
-        
-        .section-label {
-            font-size: 14px;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 16px;
-        }
-        
-        h2 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(32px, 4vw, 52px);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 24px;
-        }
-        
-        .section-description {
-            font-size: 18px;
-            color: var(--text-dim);
-            max-width: 700px;
-        }
-        
-        /* Services Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        
-        .service-card {
-            background: var(--secondary);
-            border: 1px solid var(--border);
-            padding: 40px 32px;
-            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--navy) 0%, #1a2744 100%);
+            padding: 120px 0 100px;
             position: relative;
             overflow: hidden;
         }
         
-        .service-card::before {
+        .hero::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 4px;
-            height: 0;
-            background: var(--accent);
-            transition: height 0.3s ease;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
         }
         
-        .service-card:hover::before {
-            height: 100%;
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            color: var(--accent-light);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+        
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 6vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent) 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--gray-400);
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .trust-bar {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .trust-text {
+            font-size: 14px;
+            color: var(--gray-400);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .trust-logos {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .trust-item {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: var(--gray-50);
+            padding: 80px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .stat-sublabel {
+            font-size: 14px;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+        
+        /* What We Do Section */
+        .what-we-do {
+            padding: 120px 0;
+            background: var(--white);
+        }
+        
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 80px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 4vw, 48px);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-description {
+            font-size: 20px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+        
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+        
+        .process-step {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, #34D399 100%);
+            border-radius: 16px 16px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .process-step:hover::before {
+            opacity: 1;
+        }
+        
+        .process-step:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .process-step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .process-step p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+        
+        /* Services Grid */
+        .services {
+            background: var(--gray-50);
+            padding: 120px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 48px 40px;
+            transition: all 0.3s;
+            border: 1px solid var(--gray-200);
         }
         
         .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
             border-color: var(--accent);
-            transform: translateX(8px);
         }
         
         .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--accent-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 32px;
             margin-bottom: 24px;
         }
         
         .service-card h3 {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 24px;
-            font-weight: 700;
+            font-weight: 600;
+            color: var(--navy);
             margin-bottom: 16px;
         }
         
         .service-card p {
-            color: var(--text-dim);
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .service-features li {
+            color: var(--gray-600);
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
             font-size: 15px;
-            line-height: 1.6;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
         }
         
         /* Case Studies */
         .case-studies {
-            background: var(--secondary);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            padding: 120px 0;
+            background: var(--white);
         }
         
         .case-study {
-            background: var(--primary);
-            border: 1px solid var(--border);
-            padding: 48px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 56px;
             margin-bottom: 32px;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
         }
         
         .case-study:hover {
             border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
         }
         
         .case-study-header {
             display: flex;
             justify-content: space-between;
-            align-items: start;
-            margin-bottom: 24px;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            gap: 40px;
             flex-wrap: wrap;
-            gap: 24px;
         }
         
-        .case-study h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
+        .case-study-title {
             flex: 1;
             min-width: 300px;
         }
         
+        .case-study-title h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .case-study-industry {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
         .case-study-impact {
-            background: rgba(0, 255, 157, 0.1);
-            border: 1px solid var(--accent);
-            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--accent-light) 0%, #A7F3D0 100%);
+            border-radius: 12px;
+            padding: 24px 32px;
             text-align: center;
-            min-width: 200px;
+            min-width: 220px;
         }
         
         .impact-number {
-            font-family: 'Syne', sans-serif;
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--accent);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--accent-hover);
+            line-height: 1;
+            margin-bottom: 8px;
         }
         
         .impact-label {
-            font-size: 12px;
-            color: var(--text-dim);
+            font-size: 14px;
+            color: var(--gray-600);
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
         
-        .case-study-description {
-            color: var(--text-dim);
+        .case-study-content p {
+            color: var(--gray-600);
             line-height: 1.8;
-            font-size: 15px;
-        }
-        
-        /* Enterprise Note */
-        .enterprise-note {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-            border: 2px solid var(--accent);
-            padding: 64px 48px;
-            text-align: center;
-            margin: 80px 0;
-        }
-        
-        .enterprise-note h2 {
+            font-size: 16px;
             margin-bottom: 24px;
         }
         
-        .enterprise-note p {
-            font-size: 18px;
-            color: var(--text-dim);
-            margin-bottom: 32px;
-            max-width: 800px;
+        .case-study-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .result-item {
+            text-align: center;
+        }
+        
+        .result-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+        
+        /* Technology Section */
+        .technology {
+            background: var(--navy);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .technology::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+        }
+        
+        .technology .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .technology .section-label {
+            color: var(--accent);
+        }
+        
+        .technology .section-title {
+            color: var(--white);
+        }
+        
+        .technology .section-description {
+            color: var(--gray-400);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        
+        .tech-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        
+        .tech-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        
+        .tech-list {
+            list-style: none;
+        }
+        
+        .tech-list li {
+            color: var(--gray-400);
+            padding: 8px 0;
+            font-size: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+        
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+        
+        .cta-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 700px;
             margin-left: auto;
             margin-right: auto;
         }
         
-        .tech-stack {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin-top: 32px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
+        .btn-white {
+            background: var(--white);
+            color: var(--accent);
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-lg);
         }
         
-        .tech-item {
-            font-size: 14px;
-            color: var(--text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.7;
-        }
-        
-        /* Final CTA */
-        .final-cta {
-            text-align: center;
-            padding: 120px 0;
-        }
-        
-        .final-cta h2 {
-            margin-bottom: 32px;
-        }
-        
-        .final-cta p {
-            font-size: 20px;
-            color: var(--text-dim);
-            margin-bottom: 48px;
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
         }
         
         /* Footer */
         footer {
-            border-top: 1px solid var(--border);
-            padding: 48px 0;
+            background: var(--navy);
+            padding: 60px 0 40px;
+            color: var(--gray-400);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        
+        .footer-brand p {
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        
+        .footer-section h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 15px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
-            color: var(--text-dim);
             font-size: 14px;
         }
         
         /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+        
         @media (max-width: 768px) {
-            nav {
-                flex-direction: column;
-                gap: 24px;
-                text-align: center;
+            .nav-links {
+                display: none;
             }
             
             .hero {
-                padding: 60px 0 40px;
+                padding: 80px 0 60px;
             }
             
             .stats {
+                padding: 60px 0;
+            }
+            
+            .what-we-do,
+            .services,
+            .case-studies {
+                padding: 80px 0;
+            }
+            
+            .process-flow,
+            .services-grid {
                 grid-template-columns: 1fr;
             }
             
@@ -465,159 +821,394 @@
                 flex-direction: column;
             }
             
-            .enterprise-note {
-                padding: 48px 24px;
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
             
-            .tech-stack {
-                gap: 16px;
+            .container {
+                padding: 0 20px;
             }
-        }
-        
-        /* Scroll animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
+            
+            .nav-content {
+                padding: 20px;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .fade-in {
-            animation: fadeInUp 0.6s ease;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav>
-            <div class="logo">Repuify</div>
-            <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button">Book a Meeting</a>
-        </nav>
-        
-        <section class="hero">
-            <div class="hero-label">Enterprise AI Automation</div>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Repu<span>ify</span></div>
+            <div class="nav-links">
+                <a href="#what-we-do">What We Do</a>
+                <a href="#services">Services</a>
+                <a href="#results">Results</a>
+                <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary">Book a Call</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                🏆 Featured in Thomson Reuters Practical Law
+            </div>
             <h1>
                 We automate teams,<br>
-                <span>not tasks.</span>
+                <span class="gradient-text">not tasks.</span>
             </h1>
             <p class="hero-subtitle">
-                From lead to close, hire to onboard, request to resolution. Enterprise-grade automation systems that deliver six and seven-figure cost reductions.
+                Enterprise-grade automation systems that replace manual processes with intelligent workflows. From lead generation to fulfillment, hiring to onboarding—we build complete operational systems that deliver six and seven-figure cost reductions.
             </p>
-            <div class="hero-label" style="margin-top: 24px; margin-bottom: 32px; background: rgba(0, 255, 157, 0.1);">
-                Featured in Thomson Reuters Practical Law for strategic automation impact in legal operations
-            </div>
             <div class="hero-cta">
-                <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button">See How We Can Help</a>
+                <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">Schedule Consultation</a>
+                <a href="#what-we-do" class="btn-secondary" style="padding: 16px 40px; font-size: 16px; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">Learn More</a>
             </div>
-        </section>
-        
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-number">$2M+</div>
-                <div class="stat-label">Cost Reductions Delivered</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">>$100K</div>
-                <div class="stat-label">Enterprise Efficiency Gains*</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">E2E</div>
-                <div class="stat-label">End-to-End Automation</div>
+            <div class="trust-bar">
+                <div class="trust-text">Trusted by:</div>
+                <div class="trust-logos">
+                    <div class="trust-item">FTSE 100 Enterprises</div>
+                    <div class="trust-item">Professional Services Firms</div>
+                    <div class="trust-item">Financial Advisory Groups</div>
+                </div>
             </div>
         </div>
-        <div style="text-align: center; margin-top: -60px; padding-bottom: 40px;">
-            <p style="font-size: 12px; color: var(--text-dim); font-style: italic;">*Impact scales with business size and operational complexity</p>
-        </div>
-    </div>
+    </section>
     
-    <section>
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">$2M+</div>
+                    <div class="stat-label">Cost Reductions Delivered</div>
+                    <div class="stat-sublabel">Through strategic automation</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Reduction in Manual Work</div>
+                    <div class="stat-sublabel">Average across implementations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Enterprise Experience</div>
+                    <div class="stat-sublabel">FTSE 100 production systems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="what-we-do" id="what-we-do">
         <div class="container">
             <div class="section-header">
-                <div class="section-label">What We Automate</div>
-                <h2>Complete Business Functions</h2>
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">We Build Complete Automation Systems, Not Point Solutions</h2>
                 <p class="section-description">
-                    Not chatbots. Not point solutions. Full operational systems that replace manual processes with intelligent automation.
+                    Most businesses waste time on individual task automation-connecting a form here, sending an email there. We take a different approach: we automate entire business functions end-to-end, replacing manual processes with intelligent systems that scale.
+                </p>
+            </div>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Identify High-Impact Processes</h3>
+                    <p>We analyse your operations to find bottlenecks where automation delivers the highest ROI—typically processes involving repetitive decision-making, data entry, or routing that consume significant staff time.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Design Complete Systems</h3>
+                    <p>Rather than automating individual tasks, we design end-to-end workflows that handle everything from intake to completion—including AI-powered decision logic, intelligent routing, and exception handling.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Build Production-Grade Solutions</h3>
+                    <p>We deliver enterprise-quality systems using platforms like Microsoft Power Platform and Make.com, with proper error handling, audit trails, and integration with your existing tools. No fragile scripts or hacky workarounds.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Drive Adoption & Measure Impact</h3>
+                    <p>Success isn't just about building automation—it's about teams actually using it. We focus on simple, explainable systems that people adopt quickly, then track metrics to prove ROI and optimize performance.</p>
+                </div>
+            </div>
+            
+            <div style="background: var(--gray-50); border-radius: 16px; padding: 48px; border-left: 4px solid var(--accent);">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; margin-bottom: 16px;">Our Philosophy: Operator-First Automation</h3>
+                <p style="color: var(--gray-600); line-height: 1.7; font-size: 16px;">
+                    We believe automation should solve business problems, not create technical complexity. Every system we build prioritizes user adoption and business outcomes over technical sophistication. If you can't explain it in 30 seconds, your team won't use it—and if they don't use it, it doesn't matter how clever the automation is.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Services</div>
+                <h2 class="section-title">Complete Business Function Automation</h2>
+                <p class="section-description">
+                    We specialize in automating entire operational workflows from start to finish, eliminating manual work and scaling your capacity without adding headcount.
                 </p>
             </div>
             
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">🎯</div>
-                    <h3>Lead Generation</h3>
-                    <p>Automated prospecting, qualification, and outreach systems that fill your pipeline while you focus on closing.</p>
+                    <h3>Lead Generation Systems</h3>
+                    <p>Automated prospecting, qualification, and outreach systems that consistently fill your pipeline with qualified leads while your team focuses on closing.</p>
+                    <ul class="service-features">
+                        <li>Automated prospect research and enrichment</li>
+                        <li>Multi-channel outreach sequences</li>
+                        <li>AI-powered lead qualification</li>
+                        <li>CRM integration and tracking</li>
+                    </ul>
                 </div>
                 
                 <div class="service-card">
                     <div class="service-icon">⚙️</div>
-                    <h3>Fulfillment Systems</h3>
-                    <p>End-to-end delivery automation from order intake to completion, with intelligent routing and quality controls.</p>
+                    <h3>Service Fulfillment Automation</h3>
+                    <p>End-to-end delivery systems from client request to project completion, with intelligent routing, progress tracking, and quality controls built in.</p>
+                    <ul class="service-features">
+                        <li>Automated intake and triage</li>
+                        <li>Smart work routing and assignment</li>
+                        <li>Progress tracking and notifications</li>
+                        <li>Quality assurance workflows</li>
+                    </ul>
                 </div>
                 
                 <div class="service-card">
                     <div class="service-icon">👥</div>
-                    <h3>Hiring Systems</h3>
-                    <p>Automated candidate sourcing, screening, and onboarding workflows that reduce time-to-hire by 60%+.</p>
+                    <h3>Hiring & Onboarding Systems</h3>
+                    <p>Automated recruitment workflows that source candidates, handle screening, and manage onboarding—reducing time-to-hire by 60% or more.</p>
+                    <ul class="service-features">
+                        <li>Automated candidate sourcing</li>
+                        <li>AI-powered resume screening</li>
+                        <li>Interview scheduling automation</li>
+                        <li>Digital onboarding workflows</li>
+                    </ul>
                 </div>
                 
                 <div class="service-card">
                     <div class="service-icon">📊</div>
                     <h3>Marketing Operations</h3>
-                    <p>Automated campaign execution, performance tracking, and lead nurturing across multiple channels.</p>
+                    <p>Automated campaign execution, performance tracking, and lead nurturing across email, social, and paid channels.</p>
+                    <ul class="service-features">
+                        <li>Multi-channel campaign automation</li>
+                        <li>Lead nurture sequences</li>
+                        <li>Performance analytics and reporting</li>
+                        <li>Content distribution workflows</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Request & Case Management</h3>
+                    <p>Intelligent systems for handling inbound requests—from legal intake to customer support—with automated triage, routing, and escalation.</p>
+                    <ul class="service-features">
+                        <li>Multi-channel request capture</li>
+                        <li>AI-powered classification and routing</li>
+                        <li>SLA tracking and escalation</li>
+                        <li>Capacity and demand analytics</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Finance & Operations</h3>
+                    <p>Automated spend management, invoice processing, and operational workflows that reduce manual data entry and improve financial controls.</p>
+                    <ul class="service-features">
+                        <li>Invoice and expense automation</li>
+                        <li>Approval workflow management</li>
+                        <li>Budget tracking and forecasting</li>
+                        <li>Financial reporting automation</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
     
-    <section class="case-studies">
+    <section class="case-studies" id="results">
         <div class="container">
             <div class="section-header">
                 <div class="section-label">Proven Results</div>
-                <h2>Case Studies</h2>
+                <h2 class="section-title">Real Impact, Measured Outcomes</h2>
+                <p class="section-description">
+                    These aren't pilot projects or proofs of concept—these are production systems delivering measurable business value in FTSE 100 and professional services environments.
+                </p>
             </div>
             
             <div class="case-study">
                 <div class="case-study-header">
-                    <h3>AI-Powered Legal Intake & Triage Platform</h3>
+                    <div class="case-study-title">
+                        <h3>AI-Powered Legal Intake & Triage Platform</h3>
+                        <span class="case-study-industry">Legal Operations • FTSE 100</span>
+                    </div>
                     <div class="case-study-impact">
                         <div class="impact-number">>$100K</div>
                         <div class="impact-label">Annual Cost Avoidance</div>
                     </div>
                 </div>
-                <p class="case-study-description">
-                    Designed and delivered an automated legal intake and AI-powered triage platform that centralised inbound legal requests, classified demand, and routed work intelligently. The system reduced manual inbox triage, improved prioritisation, and gave leadership clear visibility over workload, risk, and demand trends. Result: avoidance of a six-figure annual resourcing cost through improved capacity management and reduction in manual effort.
-                </p>
+                <div class="case-study-content">
+                    <p>
+                        <strong>The Challenge:</strong> A major enterprise legal team was drowning in inbound requests from multiple channels—email, SharePoint, Teams messages—with no centralized system for intake or prioritization. Manual inbox triage consumed significant attorney time, and leadership had no visibility into demand patterns or resource allocation needs.
+                    </p>
+                    <p>
+                        <strong>The Solution:</strong> We designed and delivered a comprehensive automation platform that centralized all legal requests, used AI to classify request types and urgency levels, and intelligently routed work to the appropriate team members. The system included automated SLA tracking, capacity analytics, and executive dashboards showing real-time workload and demand trends.
+                    </p>
+                    <p>
+                        <strong>The Impact:</strong> By eliminating manual triage work and improving resource allocation, the organization avoided a six-figure annual cost that would have been required to hire additional legal operations staff. The system also reduced response times and gave leadership unprecedented visibility into legal demand patterns.
+                    </p>
+                </div>
+                <div class="case-study-results">
+                    <div class="result-item">
+                        <div class="result-value">70%</div>
+                        <div class="result-label">Reduction in triage time</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">100%</div>
+                        <div class="result-label">Request visibility</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">$100K+</div>
+                        <div class="result-label">Headcount cost avoided</div>
+                    </div>
+                </div>
             </div>
             
             <div class="case-study">
                 <div class="case-study-header">
-                    <h3>Enterprise Spend Management System</h3>
+                    <div class="case-study-title">
+                        <h3>Enterprise Spend Management System</h3>
+                        <span class="case-study-industry">Finance Operations • FTSE 100</span>
+                    </div>
                     <div class="case-study-impact">
                         <div class="impact-number">$2M</div>
                         <div class="impact-label">Spend Reduction (12mo)</div>
                     </div>
                 </div>
-                <p class="case-study-description">
-                    Designed and delivered an enterprise-grade spend management automation using Microsoft Power Automate and M365. Built end-to-end workflows covering spend intake, approval logic, and monthly accrual & forecast collection via structured email capture, with reporting outputs to Excel and Power BI. The system provided leadership with real-time visibility, governance controls, and audit-ready data, contributing to an estimated $2M reduction in external spend over 12 months through structured automation, improved data forecasting, controls, and decision-making.
-                </p>
+                <div class="case-study-content">
+                    <p>
+                        <strong>The Challenge:</strong> A large enterprise had limited visibility into external spend commitments, with budget owners tracking forecasts manually in spreadsheets. There was no centralized approval process, no systematic forecast collection, and no way for leadership to see aggregate spending trends in real-time.
+                    </p>
+                    <p>
+                        <strong>The Solution:</strong> We built an enterprise-grade spend management system using Microsoft Power Automate and M365. The platform automated the entire workflow—from spend request intake and approval routing, to monthly forecast collection via structured emails, to automated reporting in Excel and Power BI. The system enforced governance controls, maintained audit trails, and provided leadership with real-time spending visibility.
+                    </p>
+                    <p>
+                        <strong>The Impact:</strong> With complete visibility into spending commitments and improved forecasting, the organization identified optimization opportunities and implemented better controls. The structured data and automated reporting enabled more strategic decision-making, contributing to an estimated $2M reduction in external spend over 12 months.
+                    </p>
+                </div>
+                <div class="case-study-results">
+                    <div class="result-item">
+                        <div class="result-value">100%</div>
+                        <div class="result-label">Spend visibility</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">$2M</div>
+                        <div class="result-label">Cost reduction</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">Real-time</div>
+                        <div class="result-label">Reporting & analytics</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
     
-    <section class="final-cta" id="book">
+    <section class="technology">
         <div class="container">
-            <h2>Ready to automate a team?</h2>
-            <p>Book a 30-minute consultation to identify your highest-ROI automation opportunity.</p>
-            <a href="https://calendly.com/sean-higgins-repuify/30min" class="cta-button" style="font-size: 16px; padding: 18px 48px;">Book Your Meeting</a>
+            <div class="section-header">
+                <div class="section-label">Technology Stack</div>
+                <h2 class="section-title">Enterprise-Grade Tools, Production-Ready Systems</h2>
+                <p class="section-description">
+                    We build on proven enterprise platforms, not fragile scripts or experimental tools. Every system we deliver is production-grade with proper error handling, security, and scalability.
+                </p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Automation Platforms</h4>
+                    <ul class="tech-list">
+                        <li>Microsoft Power Platform (Power Automate, Power Apps)</li>
+                        <li>Make.com (formerly Integromat)</li>
+                        <li>Zapier Enterprise</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>AI & Intelligence</h4>
+                    <ul class="tech-list">
+                        <li>OpenAI GPT-4 & GPT-4 Turbo</li>
+                        <li>Azure AI Services</li>
+                        <li>Claude (Anthropic)</li>
+                        <li>Custom LLM implementations</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>Business Systems</h4>
+                    <ul class="tech-list">
+                        <li>Microsoft 365 (SharePoint, Teams, Outlook)</li>
+                        <li>Salesforce & HubSpot CRM</li>
+                        <li>Monday.com & Asana</li>
+                        <li>Airtable & Notion</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card">
+                    <h4>Data & Analytics</h4>
+                    <ul class="tech-list">
+                        <li>Power BI</li>
+                        <li>Excel automation & reporting</li>
+                        <li>Google Sheets integration</li>
+                        <li>Custom dashboards</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Automate a Complete Business Function?</h2>
+            <p>Book a 30-minute consultation to identify your highest-ROI automation opportunity. We'll analyze your operations and show you exactly where automation can deliver six-figure impact.</p>
+            <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-white">Schedule Your Consultation</a>
         </div>
     </section>
     
     <footer>
         <div class="container">
-            <p>&copy; 2025 Repuify. Enterprise AI Automation.</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Repuify</h3>
+                    <p>Enterprise-grade automation systems that eliminate manual work and deliver measurable ROI. We automate complete business functions, not individual tasks.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Lead Generation</a></li>
+                        <li><a href="#services">Service Fulfillment</a></li>
+                        <li><a href="#services">Hiring & Onboarding</a></li>
+                        <li><a href="#services">Marketing Operations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#what-we-do">What We Do</a></li>
+                        <li><a href="#results">Case Studies</a></li>
+                        <li><a href="https://calendly.com/sean-higgins-repuify/30min">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Repuify. Enterprise AI Automation. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 </body>
