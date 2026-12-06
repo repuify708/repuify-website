@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repuify - Enterprise AI Automation | We Automate Teams, Not Tasks</title>
-    <meta name="description" content="Transform your business operations with enterprise-grade AI automation. Eliminate manual processes, reduce costs by six figures, and scale without headcount.">
-    
+    <title>Repuify | AI Lead Generation & Automation for Service Businesses</title>
+    <meta name="description" content="Repuify builds AI automation that finds, qualifies and follows up with leads for service businesses, so your calendar fills with sales calls.">
+    <meta property="og:title" content="Repuify | AI Lead Generation & Automation for Service Businesses">
+    <meta property="og:description" content="AI automation that finds, qualifies and follows up with leads, so your calendar fills with sales calls.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%2310B981'%3ER%3C/text%3E%3C/svg%3E">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -834,6 +838,128 @@
                 padding: 20px;
             }
         }
+
+        /* Mobile nav button */
+        .nav-cta-mobile {
+            display: none;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        /* Problems section */
+        .problems {
+            padding: 120px 0;
+            background: var(--white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1100px) {
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .problem-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 32px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .problem-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .problem-card p {
+            color: var(--gray-600);
+            font-size: 15px;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 120px 0;
+            background: var(--gray-50);
+        }
+
+        .faq-list {
+            max-width: 800px;
+        }
+
+        .faq-list details {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 16px;
+        }
+
+        .faq-list summary {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .faq-list summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-list summary::after {
+            content: '+';
+            color: var(--accent);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .faq-list details[open] summary::after {
+            content: '–';
+        }
+
+        .faq-list details p {
+            color: var(--gray-600);
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-cta-mobile {
+                display: inline-block;
+            }
+
+            .problems,
+            .faq {
+                padding: 80px 0;
+            }
+
+            .section-header {
+                margin-bottom: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .stat-number {
+                font-size: 44px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -841,32 +967,34 @@
         <div class="nav-content">
             <div class="logo">Repu<span>ify</span></div>
             <div class="nav-links">
-                <a href="#what-we-do">What We Do</a>
                 <a href="#services">Services</a>
+                <a href="#how-it-works">How It Works</a>
                 <a href="#results">Results</a>
+                <a href="#faq">FAQ</a>
                 <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary">Book a Call</a>
             </div>
+            <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary nav-cta-mobile">Book a Call</a>
         </div>
     </nav>
-    
+
     <section class="hero">
         <div class="container">
             <div class="hero-badge">
                 🏆 Featured in Thomson Reuters Practical Law
             </div>
             <h1>
-                We automate teams,<br>
-                <span class="gradient-text">not tasks.</span>
+                More clients.<br>
+                <span class="gradient-text">Less chasing.</span>
             </h1>
             <p class="hero-subtitle">
-                Enterprise-grade automation systems that replace manual processes with intelligent workflows. From lead generation to fulfillment, hiring to onboarding—we build complete operational systems that deliver six and seven-figure cost reductions.
+                We build AI automation that finds, qualifies and follows up with leads for service businesses, so your calendar fills with sales calls while you get on with the work you're good at.
             </p>
             <div class="hero-cta">
-                <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">Schedule Consultation</a>
-                <a href="#what-we-do" class="btn-secondary" style="padding: 16px 40px; font-size: 16px; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">Learn More</a>
+                <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">Book a 30-Minute Call</a>
+                <a href="#services" class="btn-secondary" style="padding: 16px 40px; font-size: 16px; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">See What We Build</a>
             </div>
             <div class="trust-bar">
-                <div class="trust-text">Trusted by:</div>
+                <div class="trust-text">Experience building systems for:</div>
                 <div class="trust-logos">
                     <div class="trust-item">FTSE 100 Enterprises</div>
                     <div class="trust-item">Professional Services Firms</div>
@@ -875,170 +1003,201 @@
             </div>
         </div>
     </section>
-    
+
     <section class="stats">
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-number">$2M+</div>
                     <div class="stat-label">Cost Reductions Delivered</div>
-                    <div class="stat-sublabel">Through strategic automation</div>
+                    <div class="stat-sublabel">Through automation we've built</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number">70%</div>
-                    <div class="stat-label">Reduction in Manual Work</div>
+                    <div class="stat-label">Less Manual Work</div>
                     <div class="stat-sublabel">Average across implementations</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number">5+</div>
-                    <div class="stat-label">Years Enterprise Experience</div>
-                    <div class="stat-sublabel">FTSE 100 production systems</div>
+                    <div class="stat-label">Years Building Automation</div>
+                    <div class="stat-sublabel">Including FTSE 100 production systems</div>
                 </div>
             </div>
         </div>
     </section>
-    
-    <section class="what-we-do" id="what-we-do">
+
+    <section class="problems" id="problems">
         <div class="container">
             <div class="section-header">
-                <div class="section-label">What We Do</div>
-                <h2 class="section-title">We Build Complete Automation Systems, Not Point Solutions</h2>
+                <div class="section-label">Sound Familiar?</div>
+                <h2 class="section-title">Great at the work. Not enough time to win more of it.</h2>
                 <p class="section-description">
-                    Most businesses waste time on individual task automation-connecting a form here, sending an email there. We take a different approach: we automate entire business functions end-to-end, replacing manual processes with intelligent systems that scale.
+                    Most service businesses don't have a lead problem. They have a follow-up problem, a consistency problem and a time problem.
                 </p>
             </div>
-            
-            <div class="process-flow">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <h3>Identify High-Impact Processes</h3>
-                    <p>We analyse your operations to find bottlenecks where automation delivers the highest ROI—typically processes involving repetitive decision-making, data entry, or routing that consume significant staff time.</p>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Enquiries go cold</h3>
+                    <p>A lead fills in your form at 8pm and hears back two days later. By then they've booked someone else.</p>
                 </div>
-                
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <h3>Design Complete Systems</h3>
-                    <p>Rather than automating individual tasks, we design end-to-end workflows that handle everything from intake to completion—including AI-powered decision logic, intelligent routing, and exception handling.</p>
+                <div class="problem-card">
+                    <h3>Feast or famine</h3>
+                    <p>Outreach only happens when work dries up, so the pipeline swings from overloaded to empty.</p>
                 </div>
-                
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <h3>Build Production-Grade Solutions</h3>
-                    <p>We deliver enterprise-quality systems using platforms like Microsoft Power Platform and Make.com, with proper error handling, audit trails, and integration with your existing tools. No fragile scripts or hacky workarounds.</p>
+                <div class="problem-card">
+                    <h3>Admin eats the day</h3>
+                    <p>Chasing, scheduling and copying details between tools takes hours you could spend on clients.</p>
                 </div>
-                
-                <div class="process-step">
-                    <div class="step-number">4</div>
-                    <h3>Drive Adoption & Measure Impact</h3>
-                    <p>Success isn't just about building automation—it's about teams actually using it. We focus on simple, explainable systems that people adopt quickly, then track metrics to prove ROI and optimize performance.</p>
+                <div class="problem-card">
+                    <h3>Past clients forgotten</h3>
+                    <p>Happy customers rarely get asked for a review, a referral or repeat work, so easy revenue is left on the table.</p>
                 </div>
-            </div>
-            
-            <div style="background: var(--gray-50); border-radius: 16px; padding: 48px; border-left: 4px solid var(--accent);">
-                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; margin-bottom: 16px;">Our Philosophy: Operator-First Automation</h3>
-                <p style="color: var(--gray-600); line-height: 1.7; font-size: 16px;">
-                    We believe automation should solve business problems, not create technical complexity. Every system we build prioritizes user adoption and business outcomes over technical sophistication. If you can't explain it in 30 seconds, your team won't use it—and if they don't use it, it doesn't matter how clever the automation is.
-                </p>
             </div>
         </div>
     </section>
-    
+
     <section class="services" id="services">
         <div class="container">
             <div class="section-header">
-                <div class="section-label">Our Services</div>
-                <h2 class="section-title">Complete Business Function Automation</h2>
+                <div class="section-label">What We Build</div>
+                <h2 class="section-title">Client Acquisition Systems That Run Without You</h2>
                 <p class="section-description">
-                    We specialize in automating entire operational workflows from start to finish, eliminating manual work and scaling your capacity without adding headcount.
+                    Every system is built around how your business actually wins work, using the tools you already have where possible.
                 </p>
             </div>
-            
+
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">🎯</div>
-                    <h3>Lead Generation Systems</h3>
-                    <p>Automated prospecting, qualification, and outreach systems that consistently fill your pipeline with qualified leads while your team focuses on closing.</p>
+                    <h3>Lead Generation & Outreach</h3>
+                    <p>A steady flow of targeted prospects and personalised outreach, so new conversations start every week, not just when you remember.</p>
                     <ul class="service-features">
-                        <li>Automated prospect research and enrichment</li>
-                        <li>Multi-channel outreach sequences</li>
-                        <li>AI-powered lead qualification</li>
-                        <li>CRM integration and tracking</li>
+                        <li>Targeted lead lists built and enriched</li>
+                        <li>Personalised cold email campaigns</li>
+                        <li>Reply handling and lead routing</li>
+                        <li>Results tracked in one place</li>
                     </ul>
                 </div>
-                
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Instant Lead Response</h3>
+                    <p>Every enquiry gets a fast, personal reply, day or night, from your website, ads, directories or missed calls.</p>
+                    <ul class="service-features">
+                        <li>Replies to new enquiries within minutes</li>
+                        <li>AI qualification questions</li>
+                        <li>Hot leads flagged to you straight away</li>
+                        <li>Works across forms, email and SMS</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3>Booking & Follow-Up</h3>
+                    <p>Qualified leads book straight into your calendar, and the ones who aren't ready yet are followed up automatically.</p>
+                    <ul class="service-features">
+                        <li>Automatic call and appointment booking</li>
+                        <li>Reminders that cut no-shows</li>
+                        <li>Nurture sequences for slower leads</li>
+                        <li>CRM updated without lifting a finger</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔁</div>
+                    <h3>Past-Customer Reactivation</h3>
+                    <p>Turn your existing customer list into new bookings with well-timed, relevant campaigns to people who already trust you.</p>
+                    <ul class="service-features">
+                        <li>Database clean-up and segmentation</li>
+                        <li>Reactivation and seasonal campaigns</li>
+                        <li>Repeat-service reminders</li>
+                        <li>Responses routed to the right person</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Reviews & Referrals</h3>
+                    <p>Build your reputation on autopilot. Ask every happy client for a review and a referral at exactly the right moment.</p>
+                    <ul class="service-features">
+                        <li>Automated review requests</li>
+                        <li>Feedback collected after every job</li>
+                        <li>Referral asks and tracking</li>
+                        <li>Review alerts and reporting</li>
+                    </ul>
+                </div>
+
                 <div class="service-card">
                     <div class="service-icon">⚙️</div>
-                    <h3>Service Fulfillment Automation</h3>
-                    <p>End-to-end delivery systems from client request to project completion, with intelligent routing, progress tracking, and quality controls built in.</p>
+                    <h3>Custom Automation</h3>
+                    <p>Got a process that eats your team's time? Onboarding, intake, reporting or admin, we'll scope it and automate it.</p>
                     <ul class="service-features">
-                        <li>Automated intake and triage</li>
-                        <li>Smart work routing and assignment</li>
-                        <li>Progress tracking and notifications</li>
-                        <li>Quality assurance workflows</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">👥</div>
-                    <h3>Hiring & Onboarding Systems</h3>
-                    <p>Automated recruitment workflows that source candidates, handle screening, and manage onboarding—reducing time-to-hire by 60% or more.</p>
-                    <ul class="service-features">
-                        <li>Automated candidate sourcing</li>
-                        <li>AI-powered resume screening</li>
-                        <li>Interview scheduling automation</li>
-                        <li>Digital onboarding workflows</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">📊</div>
-                    <h3>Marketing Operations</h3>
-                    <p>Automated campaign execution, performance tracking, and lead nurturing across email, social, and paid channels.</p>
-                    <ul class="service-features">
-                        <li>Multi-channel campaign automation</li>
-                        <li>Lead nurture sequences</li>
-                        <li>Performance analytics and reporting</li>
-                        <li>Content distribution workflows</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">📋</div>
-                    <h3>Request & Case Management</h3>
-                    <p>Intelligent systems for handling inbound requests—from legal intake to customer support—with automated triage, routing, and escalation.</p>
-                    <ul class="service-features">
-                        <li>Multi-channel request capture</li>
-                        <li>AI-powered classification and routing</li>
-                        <li>SLA tracking and escalation</li>
-                        <li>Capacity and demand analytics</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">💰</div>
-                    <h3>Finance & Operations</h3>
-                    <p>Automated spend management, invoice processing, and operational workflows that reduce manual data entry and improve financial controls.</p>
-                    <ul class="service-features">
-                        <li>Invoice and expense automation</li>
-                        <li>Approval workflow management</li>
-                        <li>Budget tracking and forecasting</li>
-                        <li>Financial reporting automation</li>
+                        <li>Client onboarding workflows</li>
+                        <li>Intake, triage and routing</li>
+                        <li>Reporting and dashboards</li>
+                        <li>Connecting the tools you already use</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-    
+
+    <section class="what-we-do" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">From First Call to Fully Running</h2>
+                <p class="section-description">
+                    A simple process with no jargon and no surprises. You'll always know what's being built and why.
+                </p>
+            </div>
+
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Discovery Call</h3>
+                    <p>A 30-minute call to understand how you win clients today, where leads drop off and what would make the biggest difference.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Clear Plan & Price</h3>
+                    <p>You get a written plan covering what we'll build, how it works and a fixed price, before any work starts.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Build & Launch</h3>
+                    <p>We build and test the system with your real data and tools, then switch it on once you're happy with it.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Handover & Support</h3>
+                    <p>A recorded video walkthrough and a step-by-step guide for your team, plus ongoing support and improvements if you want them.</p>
+                </div>
+            </div>
+
+            <div style="background: var(--gray-50); border-radius: 16px; padding: 48px; border-left: 4px solid var(--accent);">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; margin-bottom: 16px;">Our Approach: Simple Systems People Actually Use</h3>
+                <p style="color: var(--gray-600); line-height: 1.7; font-size: 16px;">
+                    Automation should solve business problems, not create technical headaches. Every system we build puts results and ease of use ahead of cleverness. If it can't be explained in 30 seconds, your team won't use it, and if they don't use it, it doesn't matter how clever it is.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <section class="case-studies" id="results">
         <div class="container">
             <div class="section-header">
                 <div class="section-label">Proven Results</div>
-                <h2 class="section-title">Real Impact, Measured Outcomes</h2>
+                <h2 class="section-title">Enterprise Rigour, Built for Growing Businesses</h2>
                 <p class="section-description">
-                    These aren't pilot projects or proofs of concept—these are production systems delivering measurable business value in FTSE 100 and professional services environments.
+                    Before focusing on service businesses, we built production automation systems inside FTSE 100 companies. The same standards now go into every system we build for you.
                 </p>
             </div>
-            
+
             <div class="case-study">
                 <div class="case-study-header">
                     <div class="case-study-title">
@@ -1046,19 +1205,19 @@
                         <span class="case-study-industry">Legal Operations • FTSE 100</span>
                     </div>
                     <div class="case-study-impact">
-                        <div class="impact-number">>$100K</div>
+                        <div class="impact-number">&gt;$100K</div>
                         <div class="impact-label">Annual Cost Avoidance</div>
                     </div>
                 </div>
                 <div class="case-study-content">
                     <p>
-                        <strong>The Challenge:</strong> A major enterprise legal team was drowning in inbound requests from multiple channels—email, SharePoint, Teams messages—with no centralized system for intake or prioritization. Manual inbox triage consumed significant attorney time, and leadership had no visibility into demand patterns or resource allocation needs.
+                        <strong>The Challenge:</strong> A major in-house legal team was overwhelmed by requests arriving through email, SharePoint and Teams, with no central system for intake or prioritisation. Manual inbox triage took up significant lawyer time, and leadership had no visibility of demand.
                     </p>
                     <p>
-                        <strong>The Solution:</strong> We designed and delivered a comprehensive automation platform that centralized all legal requests, used AI to classify request types and urgency levels, and intelligently routed work to the appropriate team members. The system included automated SLA tracking, capacity analytics, and executive dashboards showing real-time workload and demand trends.
+                        <strong>The Solution:</strong> We designed and delivered a platform that centralised all legal requests, used AI to classify request type and urgency, and routed work to the right people automatically. It included SLA tracking, capacity analytics and real-time dashboards for leadership.
                     </p>
                     <p>
-                        <strong>The Impact:</strong> By eliminating manual triage work and improving resource allocation, the organization avoided a six-figure annual cost that would have been required to hire additional legal operations staff. The system also reduced response times and gave leadership unprecedented visibility into legal demand patterns.
+                        <strong>The Impact:</strong> By removing manual triage and improving how work was allocated, the organisation avoided a six-figure annual cost for additional legal operations staff, while cutting response times and giving leadership clear visibility of demand.
                     </p>
                 </div>
                 <div class="case-study-results">
@@ -1076,7 +1235,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="case-study">
                 <div class="case-study-header">
                     <div class="case-study-title">
@@ -1085,18 +1244,18 @@
                     </div>
                     <div class="case-study-impact">
                         <div class="impact-number">$2M</div>
-                        <div class="impact-label">Spend Reduction (12mo)</div>
+                        <div class="impact-label">Spend Reduction (12 months)</div>
                     </div>
                 </div>
                 <div class="case-study-content">
                     <p>
-                        <strong>The Challenge:</strong> A large enterprise had limited visibility into external spend commitments, with budget owners tracking forecasts manually in spreadsheets. There was no centralized approval process, no systematic forecast collection, and no way for leadership to see aggregate spending trends in real-time.
+                        <strong>The Challenge:</strong> A large enterprise had limited visibility of external spend commitments. Budget owners tracked forecasts manually in spreadsheets, there was no central approval process, and leadership couldn't see spending trends in real time.
                     </p>
                     <p>
-                        <strong>The Solution:</strong> We built an enterprise-grade spend management system using Microsoft Power Automate and M365. The platform automated the entire workflow—from spend request intake and approval routing, to monthly forecast collection via structured emails, to automated reporting in Excel and Power BI. The system enforced governance controls, maintained audit trails, and provided leadership with real-time spending visibility.
+                        <strong>The Solution:</strong> We built a spend management system on Microsoft Power Automate and M365 that automated the whole workflow: request intake and approval routing, monthly forecast collection, and automated reporting in Excel and Power BI, with governance controls and a full audit trail.
                     </p>
                     <p>
-                        <strong>The Impact:</strong> With complete visibility into spending commitments and improved forecasting, the organization identified optimization opportunities and implemented better controls. The structured data and automated reporting enabled more strategic decision-making, contributing to an estimated $2M reduction in external spend over 12 months.
+                        <strong>The Impact:</strong> With full visibility of commitments and better forecasting, the organisation spotted savings and tightened controls, contributing to an estimated $2M reduction in external spend over 12 months.
                     </p>
                 </div>
                 <div class="case-study-results">
@@ -1116,100 +1275,131 @@
             </div>
         </div>
     </section>
-    
+
     <section class="technology">
         <div class="container">
             <div class="section-header">
-                <div class="section-label">Technology Stack</div>
-                <h2 class="section-title">Enterprise-Grade Tools, Production-Ready Systems</h2>
+                <div class="section-label">Tools</div>
+                <h2 class="section-title">The Right Tools for Your Business</h2>
                 <p class="section-description">
-                    We build on proven enterprise platforms, not fragile scripts or experimental tools. Every system we deliver is production-grade with proper error handling, security, and scalability.
+                    We're not tied to one platform. We pick what fits your business and budget, and build it properly, with error handling and monitoring so it keeps running.
                 </p>
             </div>
-            
+
             <div class="tech-grid">
                 <div class="tech-card">
                     <h4>Automation Platforms</h4>
                     <ul class="tech-list">
-                        <li>Microsoft Power Platform (Power Automate, Power Apps)</li>
-                        <li>Make.com (formerly Integromat)</li>
-                        <li>Zapier Enterprise</li>
+                        <li>n8n</li>
+                        <li>Make.com</li>
+                        <li>Zapier</li>
+                        <li>Microsoft Power Automate</li>
                     </ul>
                 </div>
-                
+
                 <div class="tech-card">
-                    <h4>AI & Intelligence</h4>
+                    <h4>AI</h4>
                     <ul class="tech-list">
-                        <li>OpenAI GPT-4 & GPT-4 Turbo</li>
-                        <li>Azure AI Services</li>
                         <li>Claude (Anthropic)</li>
-                        <li>Custom LLM implementations</li>
+                        <li>OpenAI</li>
+                        <li>AI lead qualification & classification</li>
+                        <li>Custom AI agents</li>
                     </ul>
                 </div>
-                
+
+                <div class="tech-card">
+                    <h4>Sales & CRM</h4>
+                    <ul class="tech-list">
+                        <li>HubSpot & Salesforce</li>
+                        <li>Cold email platforms</li>
+                        <li>Calendly & Google Calendar</li>
+                        <li>Airtable & Google Sheets</li>
+                    </ul>
+                </div>
+
                 <div class="tech-card">
                     <h4>Business Systems</h4>
                     <ul class="tech-list">
-                        <li>Microsoft 365 (SharePoint, Teams, Outlook)</li>
-                        <li>Salesforce & HubSpot CRM</li>
-                        <li>Monday.com & Asana</li>
-                        <li>Airtable & Notion</li>
-                    </ul>
-                </div>
-                
-                <div class="tech-card">
-                    <h4>Data & Analytics</h4>
-                    <ul class="tech-list">
-                        <li>Power BI</li>
-                        <li>Excel automation & reporting</li>
-                        <li>Google Sheets integration</li>
-                        <li>Custom dashboards</li>
+                        <li>Google Workspace</li>
+                        <li>Microsoft 365</li>
+                        <li>Stripe</li>
+                        <li>Custom dashboards & reporting</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-    
-    <section class="cta-section">
+
+    <section class="faq" id="faq">
         <div class="container">
-            <h2>Ready to Automate a Complete Business Function?</h2>
-            <p>Book a 30-minute consultation to identify your highest-ROI automation opportunity. We'll analyze your operations and show you exactly where automation can deliver six-figure impact.</p>
-            <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-white">Schedule Your Consultation</a>
+            <div class="section-header">
+                <div class="section-label">FAQ</div>
+                <h2 class="section-title">Common Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <details>
+                    <summary>Do I need to be technical?</summary>
+                    <p>No. We handle the build and set-up. At handover you get a video walkthrough and a simple step-by-step guide, so you and your team know exactly how it works.</p>
+                </details>
+                <details>
+                    <summary>How much does it cost?</summary>
+                    <p>Every project is scoped individually, so you only pay for what you need. You'll get a fixed price for the build after our first call, with optional monthly support and improvements afterwards.</p>
+                </details>
+                <details>
+                    <summary>Will it work with the tools I already use?</summary>
+                    <p>Almost always. We work with your existing CRM, calendar, email and website wherever possible, and only suggest new tools when they clearly pay for themselves.</p>
+                </details>
+                <details>
+                    <summary>What happens after the system goes live?</summary>
+                    <p>We check everything is running smoothly after launch and fix anything that comes up. If you'd like ongoing help, we offer monthly support to keep things running and keep improving results.</p>
+                </details>
+            </div>
         </div>
     </section>
-    
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Stop Chasing Leads?</h2>
+            <p>Book a 30-minute call. We'll look at how you win clients today and show you where automation would make the biggest difference.</p>
+            <a href="https://calendly.com/sean-higgins-repuify/30min" class="btn-white">Book Your Call</a>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Repuify</h3>
-                    <p>Enterprise-grade automation systems that eliminate manual work and deliver measurable ROI. We automate complete business functions, not individual tasks.</p>
+                    <p>AI automation for service businesses. We build lead generation and client acquisition systems that keep your calendar full.</p>
                 </div>
-                
+
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul class="footer-links">
                         <li><a href="#services">Lead Generation</a></li>
-                        <li><a href="#services">Service Fulfillment</a></li>
-                        <li><a href="#services">Hiring & Onboarding</a></li>
-                        <li><a href="#services">Marketing Operations</a></li>
+                        <li><a href="#services">Instant Lead Response</a></li>
+                        <li><a href="#services">Reviews & Referrals</a></li>
+                        <li><a href="#services">Custom Automation</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-section">
                     <h4>Company</h4>
                     <ul class="footer-links">
-                        <li><a href="#what-we-do">What We Do</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
                         <li><a href="#results">Case Studies</a></li>
-                        <li><a href="https://calendly.com/sean-higgins-repuify/30min">Contact</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="https://calendly.com/sean-higgins-repuify/30min">Book a Call</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; 2025 Repuify. Enterprise AI Automation. All rights reserved.</p>
+                <p>&copy; <span id="year">2026</span> Repuify. AI Automation for Service Businesses. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
